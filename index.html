@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>GlowNest — Beauty & Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #e8607a;
+  --pink-light: #f9eef0;
+  --pink-mid: #f4c8d0;
+  --dark: #1a1a1a;
+  --text: #444;
+  --muted: #888;
+  --white: #fff;
+  --beige: #fdf8f6;
+  --radius: 16px;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--dark); background: var(--white); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+ 
+/* ════════════════════════
+   NAVBAR
+════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 60px;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  min-height: 68px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.nav-logo-icon { font-size: 22px; line-height: 1; }
+.nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+.nav-logo-name { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--dark); }
+.nav-logo-sub { font-size: 8px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+ 
+.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--dark); font-size: 14px; font-weight: 500;
+  transition: color .2s; position: relative; white-space: nowrap;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px; background: var(--pink); transition: width .3s; border-radius: 2px;
+}
+.nav-links a:hover { color: var(--pink); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a.active { color: var(--pink); }
+ 
+.btn-book-nav {
+  background: var(--pink); color: #fff; border: none; padding: 11px 22px;
+  border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; transition: all .3s;
+  text-decoration: none; white-space: nowrap; flex-shrink: 0;
+}
+.btn-book-nav:hover { background: #d04f67; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232,96,122,0.35); }
+ 
+/* Hamburger button */
+.hamburger {
+  display: none; flex-direction: column; justify-content: center; align-items: center;
+  gap: 5px; width: 40px; height: 40px; background: none; border: none;
+  cursor: pointer; padding: 6px; border-radius: 8px; transition: background .2s; flex-shrink: 0;
+}
+.hamburger:hover { background: var(--pink-light); }
+.hamburger span {
+  display: block; width: 22px; height: 2px; background: var(--dark);
+  border-radius: 2px; transition: all .35s ease; transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+ 
+/* Mobile dropdown menu */
+.mobile-menu {
+  display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 999;
+  background: rgba(255,255,255,0.98); backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  padding: 16px 20px 24px; flex-direction: column; gap: 2px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  text-decoration: none; color: var(--dark); font-size: 16px; font-weight: 500;
+  padding: 13px 16px; border-radius: 10px; transition: all .2s;
+}
+.mobile-menu a:hover, .mobile-menu a.mob-active { background: var(--pink-light); color: var(--pink); }
+.mobile-menu .mob-book-btn {
+  margin-top: 10px; background: var(--pink); color: #fff !important;
+  text-align: center; border-radius: 50px; padding: 14px 16px; font-weight: 700;
+}
+.mobile-menu .mob-book-btn:hover { background: #d04f67 !important; }
+ 
+/* ════════════════════════
+   HERO
+════════════════════════ */
+#home {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 90px 60px 60px;
+  background: linear-gradient(135deg, var(--beige) 0%, var(--pink-light) 100%);
+  position: relative; overflow: hidden; gap: 40px;
+}
+#home::before {
+  content: ''; position: absolute; top: -100px; right: -100px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,96,122,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content { flex: 1; z-index: 1; min-width: 0; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(232,96,122,0.1); border: 1px solid rgba(232,96,122,0.3);
+  color: var(--pink); padding: 6px 14px; border-radius: 50px;
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 24px;
+}
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(34px,5vw,64px); line-height: 1.1; margin-bottom: 16px; }
+.hero-title em { font-style: italic; color: var(--pink); }
+.hero-sub { font-size: clamp(14px,1.8vw,17px); color: var(--text); max-width: 420px; line-height: 1.7; margin-bottom: 36px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--pink); color: #fff; border: none; padding: 14px 28px;
+  border-radius: 50px; font-size: 15px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; transition: all .3s; text-decoration: none;
+}
+.btn-primary:hover { background: #d04f67; transform: translateY(-3px); box-shadow: 0 12px 30px rgba(232,96,122,0.4); }
+.btn-outline {
+  background: transparent; color: var(--dark); border: 2px solid rgba(0,0,0,0.15);
+  padding: 12px 24px; border-radius: 50px; font-size: 15px; font-weight: 500;
+  cursor: pointer; transition: all .3s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-3px); }
+ 
+.hero-image { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; min-width: 0; }
+.hero-img-wrap {
+  width: min(360px, 88vw); height: min(440px, 55vw); min-height: 260px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: linear-gradient(160deg, #f4c8d0 0%, #e8a0b0 100%);
+  overflow: hidden; position: relative; box-shadow: 0 30px 80px rgba(232,96,122,0.22);
+}
+/* IMAGE SLOT — hero girl photo */
+.hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.hero-img-wrap .img-ph {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #f9d4db 0%, #e8a0b0 55%, #d07080 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.img-ph-label {
+  font-size: 11px; color: rgba(255,255,255,0.75); font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; padding: 8px 18px;
+  background: rgba(255,255,255,0.18); border-radius: 50px; text-align: center; line-height: 1.6;
+}
+.sparkle { position: absolute; color: var(--pink); font-size: 20px; pointer-events: none; }
+.sparkle.s1 { top: 70px; left: 36px; animation: fl 3s ease-in-out infinite; }
+.sparkle.s2 { bottom: 70px; right: 16px; animation: fl 3s ease-in-out infinite 1.5s; font-size: 13px; }
+@keyframes fl { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+ 
+/* ════════════════════════
+   SECTION HEADER
+════════════════════════ */
+.section-header { text-align: center; margin-bottom: 52px; }
+.section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px,4vw,40px); margin-bottom: 14px; }
+.section-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.section-divider::before, .section-divider::after { content:''; flex:1; max-width:80px; height:1px; background: var(--pink-mid); }
+.sdot { color: var(--pink); font-size: 15px; line-height: 1; }
+.section-sub { color: var(--muted); font-size: 15px; }
+ 
+/* ════════════════════════
+   SERVICES
+════════════════════════ */
+#services { padding: 96px 60px; background: var(--white); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 22px; }
+.service-card {
+  background: var(--white); border: 1px solid #f0e8ea; border-radius: var(--radius);
+  overflow: hidden; transition: all .3s; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(232,96,122,0.15); border-color: var(--pink-mid); }
+.service-img { height: 200px; overflow: hidden; position: relative; }
+/* IMAGE SLOT — service photos */
+.service-img img { width:100%; height:100%; object-fit:cover; display:block; transition: transform .4s; }
+.service-card:hover .service-img img { transform: scale(1.05); }
+.service-img .img-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+.service-img-overlay { position:absolute; inset:0; background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.08)); pointer-events:none; }
+.service-badge {
+  position:absolute; bottom:12px; left:12px; z-index:1;
+  background: var(--white); border-radius:50%; width:34px; height:34px;
+  display:flex; align-items:center; justify-content:center; font-size:15px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+}
+.service-body { padding: 20px; }
+.service-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 7px; }
+.service-body p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.service-footer { display: flex; align-items: center; justify-content: space-between; }
+.service-price { color: var(--pink); font-weight: 700; font-size: 18px; }
+.btn-book-small {
+  background: var(--pink-light); color: var(--pink); border: none;
+  padding: 8px 16px; border-radius: 50px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .3s;
+}
+.btn-book-small:hover { background: var(--pink); color: #fff; }
+ 
+/* ════════════════════════
+   WHY CHOOSE US
+════════════════════════ */
+#about { padding: 96px 60px; background: var(--pink-light); }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 26px; }
+.why-card {
+  background: var(--white); border-radius: var(--radius); padding: 34px 26px;
+  text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.04); transition: all .3s;
+}
+.why-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(232,96,122,0.14); }
+.why-icon {
+  width: 66px; height: 66px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink) 0%, #f08090 100%);
+  display: flex; align-items: center; justify-content: center; font-size: 26px;
+  margin: 0 auto 18px; box-shadow: 0 8px 20px rgba(232,96,122,0.28);
+}
+.why-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.why-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+ 
+/* ════════════════════════
+   REVIEWS
+════════════════════════ */
+#reviews { padding: 96px 60px; background: var(--white); }
+.reviews-carousel { overflow: hidden; }
+.reviews-track { display: flex; gap: 22px; transition: transform .5s cubic-bezier(.4,0,.2,1); }
+.review-card {
+  min-width: calc(50% - 11px); background: var(--beige); border-radius: var(--radius);
+  padding: 30px 26px; border: 1px solid #f0e8ea; flex-shrink: 0;
+}
+.review-stars { color: #f5a623; font-size: 17px; margin-bottom: 13px; letter-spacing: 3px; }
+.review-text {
+  font-size: 14px; color: var(--text); line-height: 1.8; font-style: italic;
+  margin-bottom: 20px; padding-left: 20px; position: relative;
+}
+.review-text::before {
+  content:'"'; position:absolute; left:0; top:-4px;
+  font-size:34px; color:var(--pink-mid); font-family:'Playfair Display',serif; line-height:1; font-style:normal;
+}
+.reviewer { display: flex; align-items: center; gap: 12px; }
+.reviewer-avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, #f4c8d0, #e8a0b0);
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+/* IMAGE SLOT — reviewer avatars (optional) */
+.reviewer-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+.reviewer-avatar .av-init { font-size:15px; font-weight:700; color:#fff; }
+.reviewer-info .name { font-weight: 700; font-size: 14px; }
+.reviewer-info .role { font-size: 12px; color: var(--muted); }
+.carousel-btns { display: flex; gap: 12px; justify-content: center; margin-top: 30px; }
+.carousel-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--pink-mid);
+  background: var(--white); color: var(--pink); font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all .3s;
+}
+.carousel-btn:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
+ 
+.review-add { text-align:center; margin-top:48px; padding-top:44px; border-top:1px solid #f0e8ea; }
+.review-add h3 { font-family:'Playfair Display',serif; font-size:22px; margin-bottom:8px; }
+.review-add > p { color:var(--muted); font-size:14px; margin-bottom:22px; }
+.review-form { max-width:480px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+.review-form input, .review-form textarea {
+  border:1.5px solid #e8d8dc; border-radius:10px; padding:12px 16px;
+  font-size:14px; font-family:'DM Sans',sans-serif; outline:none; transition:border .2s; background:var(--beige); width:100%;
+}
+.review-form input:focus, .review-form textarea:focus { border-color:var(--pink); }
+.review-form textarea { resize:vertical; min-height:88px; }
+.star-select { display:flex; gap:8px; justify-content:center; }
+.star-select span { font-size:30px; cursor:pointer; color:#ddd; transition:color .2s; line-height:1; }
+.star-select span.active, .star-select span:hover { color:#f5a623; }
+ 
+/* ════════════════════════
+   RESULTS
+════════════════════════ */
+#results { padding: 96px 60px; background: var(--pink-light); }
+.results-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 13px; }
+.result-card {
+  border-radius: var(--radius); overflow: hidden; aspect-ratio: 1;
+  position: relative; cursor: pointer; transition: transform .3s;
+  background: var(--pink-mid);
+}
+.result-card:hover { transform: scale(1.04); }
+/* IMAGE SLOT — result photos */
+.result-card img { width:100%; height:100%; object-fit:cover; display:block; }
+.result-card .img-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+.rbefore, .rafter {
+  position:absolute; top:10px; font-size:10px; font-weight:700;
+  letter-spacing:1px; padding:3px 9px; border-radius:50px; z-index:1;
+}
+.rbefore { left:10px; background:rgba(0,0,0,0.55); color:#fff; }
+.rafter { right:10px; background:var(--pink); color:#fff; }
+ 
+/* ════════════════════════
+   BOOKING
+════════════════════════ */
+#contact { padding: 96px 60px; background: var(--white); }
+.booking-wrap {
+  background: linear-gradient(135deg, var(--beige) 0%, var(--pink-light) 100%);
+  border-radius: 28px; padding: 52px 48px;
+  display: grid; grid-template-columns: 1fr auto; gap: 52px;
+  align-items: start; position: relative; overflow: hidden;
+}
+.booking-wrap::before {
+  content:''; position:absolute; top:-60px; right:180px;
+  width:200px; height:200px;
+  background:radial-gradient(circle,rgba(232,96,122,0.12),transparent 70%);
+  border-radius:50%; pointer-events:none;
+}
+.booking-sub { color:var(--muted); font-size:15px; margin-bottom:28px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:11px; margin-bottom:11px; }
+.form-field {
+  border:1.5px solid #e8d8dc; border-radius:12px; padding:13px 16px;
+  font-size:14px; font-family:'DM Sans',sans-serif; outline:none;
+  transition:all .2s; background:var(--white); color:var(--dark); width:100%;
+}
+.form-field:focus { border-color:var(--pink); box-shadow:0 0 0 3px rgba(232,96,122,0.1); }
+select.form-field {
+  cursor:pointer; appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center;
+}
+textarea.form-field { resize:vertical; min-height:106px; }
+.btn-book-full {
+  width:100%; background:var(--pink); color:#fff; border:none; padding:16px;
+  border-radius:50px; font-size:16px; font-weight:700; cursor:pointer; transition:all .3s; margin-top:6px;
+}
+.btn-book-full:hover { background:#d04f67; transform:translateY(-3px); box-shadow:0 12px 30px rgba(232,96,122,0.38); }
+.booking-img-box {
+  width:210px; height:250px; border-radius:20px; overflow:hidden; flex-shrink:0;
+  background:linear-gradient(160deg,#f4c8d0,#e8a0b0); box-shadow:0 20px 50px rgba(232,96,122,0.18);
+  display:flex; align-items:center; justify-content:center;
+}
+/* IMAGE SLOT — booking side photo */
+.booking-img-box img { width:100%; height:100%; object-fit:cover; display:block; }
+ 
+/* ════════════════════════
+   FOOTER
+════════════════════════ */
+footer { background: var(--dark); color: rgba(255,255,255,0.8); padding: 60px 60px 26px; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1.6fr; gap:42px; margin-bottom:46px; }
+.footer-logo-name { font-family:'Playfair Display',serif; font-size:21px; color:#fff; }
+.footer-logo-sub { font-size:8px; letter-spacing:2px; color:rgba(255,255,255,0.3); text-transform:uppercase; margin-top:2px; }
+.footer-brand p { font-size:14px; color:rgba(255,255,255,0.42); line-height:1.7; margin:15px 0 20px; max-width:220px; }
+.social-links { display:flex; gap:10px; }
+.social-link {
+  width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,0.15);
+  display:flex; align-items:center; justify-content:center; text-decoration:none;
+  color:rgba(255,255,255,0.6); font-size:12px; font-weight:700; transition:all .3s; flex-shrink:0;
+}
+.social-link:hover { background:var(--pink); border-color:var(--pink); color:#fff; transform:translateY(-3px); }
+.footer-col h4 { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:17px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:11px; }
+.footer-col ul a { text-decoration:none; color:rgba(255,255,255,0.62); font-size:14px; transition:color .2s; }
+.footer-col ul a:hover { color:var(--pink); }
+.contact-item { display:flex; align-items:flex-start; gap:10px; margin-bottom:13px; }
+.contact-icon { font-size:14px; margin-top:2px; color:var(--pink); flex-shrink:0; }
+.contact-text { font-size:14px; color:rgba(255,255,255,0.62); line-height:1.5; }
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,0.07); padding-top:22px;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+}
+.footer-bottom p { font-size:13px; color:rgba(255,255,255,0.28); }
+.footer-links { display:flex; gap:18px; flex-wrap:wrap; }
+.footer-links a { font-size:13px; color:rgba(255,255,255,0.28); text-decoration:none; transition:color .2s; }
+.footer-links a:hover { color:var(--pink); }
+ 
+/* ════════════════════════
+   MODAL
+════════════════════════ */
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.52); z-index:9999;
+  display:none; align-items:center; justify-content:center; padding:20px;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.active { display:flex; }
+.modal {
+  background:var(--white); border-radius:24px; padding:42px 34px;
+  max-width:410px; width:100%; position:relative; text-align:center;
+  box-shadow:0 40px 100px rgba(0,0,0,0.22); animation:popIn .3s ease;
+}
+@keyframes popIn { from{transform:scale(.88);opacity:0} to{transform:scale(1);opacity:1} }
+.modal-close {
+  position:absolute; top:14px; right:18px; background:none; border:none;
+  font-size:20px; cursor:pointer; color:var(--muted); line-height:1; padding:4px;
+}
+.modal-close:hover { color:var(--dark); }
+.modal-icon { font-size:50px; margin-bottom:13px; line-height:1; }
+.modal h2 { font-family:'Playfair Display',serif; font-size:23px; margin-bottom:10px; }
+.modal p { color:var(--muted); font-size:14px; line-height:1.7; }
+.modal-btn {
+  background:var(--pink); color:#fff; border:none; padding:13px 32px;
+  border-radius:50px; font-size:15px; font-weight:600; cursor:pointer;
+  margin-top:24px; transition:all .3s;
+}
+.modal-btn:hover { background:#d04f67; }
+ 
+.consult-form { display:flex; flex-direction:column; gap:12px; margin-top:20px; text-align:left; }
+.consult-form input, .consult-form select {
+  border:1.5px solid #e8d8dc; border-radius:10px; padding:12px 16px;
+  font-size:14px; font-family:'DM Sans',sans-serif; outline:none; transition:border .2s; width:100%;
+}
+.consult-form input:focus, .consult-form select:focus { border-color:var(--pink); }
+ 
+/* ════════════════════════
+   TOAST + SCROLL TOP
+════════════════════════ */
+.toast {
+  position:fixed; bottom:26px; right:26px; background:var(--dark); color:#fff;
+  padding:13px 18px; border-radius:14px; font-size:14px; z-index:9998;
+  transform:translateY(80px); opacity:0; transition:all .4s;
+  display:flex; align-items:center; gap:10px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.2); max-width:300px;
+}
+.toast.show { transform:translateY(0); opacity:1; }
+#scrollTop {
+  position:fixed; bottom:26px; right:26px; width:44px; height:44px;
+  background:var(--pink); color:#fff; border:none; border-radius:50%;
+  font-size:18px; cursor:pointer; z-index:990; display:none;
+  align-items:center; justify-content:center;
+  box-shadow:0 8px 20px rgba(232,96,122,0.38); transition:all .3s;
+}
+#scrollTop:hover { transform:translateY(-4px); }
+#scrollTop.visible { display:flex; }
+ 
+/* ════════════════════════
+   RESPONSIVE
+════════════════════════ */
+@media (max-width: 1024px) {
+  nav { padding: 14px 28px; }
+  .nav-links { gap: 20px; }
+  #home, #services, #about, #reviews, #results, #contact { padding-left: 28px; padding-right: 28px; }
+  footer { padding-left: 28px; padding-right: 28px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 34px; }
+  .booking-img-box { width: 180px; height: 220px; }
+}
+ 
+@media (max-width: 768px) {
+  /* Hide desktop nav, show hamburger */
+  nav { padding: 14px 18px; }
+  .nav-links { display: none !important; }
+  .btn-book-nav { display: none !important; }
+  .hamburger { display: flex; }
+ 
+  /* Hero */
+  #home { flex-direction: column-reverse; padding: 100px 18px 50px; text-align: center; gap: 28px; min-height: auto; }
+  .hero-content { width: 100%; }
+  .hero-sub { max-width: 100%; margin-left: auto; margin-right: auto; }
+  .hero-btns { justify-content: center; }
+  .hero-image { width: 100%; }
+  .hero-img-wrap { width: min(240px, 68vw); height: min(290px, 82vw); }
+  .sparkle { display: none; }
+ 
+  /* Sections */
+  #services, #about, #reviews, #results, #contact { padding: 60px 18px; }
+  footer { padding: 48px 18px 22px; }
+ 
+  /* Grids */
+  .services-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .why-grid { grid-template-columns: 1fr; gap: 16px; }
+  .results-grid { grid-template-columns: repeat(3,1fr); gap: 9px; }
+ 
+  /* Reviews */
+  .review-card { min-width: 100%; }
+ 
+  /* Booking */
+  .booking-wrap { grid-template-columns: 1fr; padding: 28px 20px; gap: 0; }
+  .booking-img-box { display: none; }
+  .form-row { grid-template-columns: 1fr; gap: 10px; }
+ 
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px; }
+  .footer-bottom { flex-direction: column; text-align: center; gap: 8px; }
+  .footer-links { justify-content: center; }
+}
+ 
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .results-grid { grid-template-columns: repeat(2,1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 32px; }
+  .btn-primary, .btn-outline { font-size: 14px; padding: 12px 20px; }
+  .modal { padding: 34px 22px; }
+  .review-card { padding: 24px 18px; }
+}
+</style>
+</head>
+<body>
+ 
+<!-- ════ NAVBAR ════ -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <span class="nav-logo-icon">🌸</span>
+    <span class="nav-logo-text">
+      <span class="nav-logo-name">GlowNest</span>
+      <span class="nav-logo-sub">Beauty & Skincare</span>
+    </span>
+  </a>
+ 
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active" onclick="setActive(this)">Home</a></li>
+    <li><a href="#services" onclick="setActive(this)">Services</a></li>
+    <li><a href="#about" onclick="setActive(this)">About</a></li>
+    <li><a href="#reviews" onclick="setActive(this)">Reviews</a></li>
+    <li><a href="#results" onclick="setActive(this)">Results</a></li>
+    <li><a href="#contact" onclick="setActive(this)">Contact</a></li>
+  </ul>
+ 
+  <a href="#contact" class="btn-book-nav" onclick="scrollToBooking(event)">👤 Book Now</a>
+ 
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+ 
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMob()">Home</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#results" onclick="closeMob()">Results</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="#contact" class="mob-book-btn" onclick="closeMob()">📅 Book Appointment</a>
+</div>
+ 
+<!-- ════ HERO ════ -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">✨ Glow Naturally</div>
+    <h1 class="hero-title">Get Clear,<br>Glowing Skin —<br><em>Naturally</em></h1>
+    <p class="hero-sub">We provide advanced skincare treatments that bring out your natural glow. Feel beautiful, inside and out.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary" onclick="scrollToBooking(event)">📅 Book Appointment</a>
+      <button class="btn-outline" onclick="openConsult()">🩺 Free Consultation</button>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-img-wrap">
+      <!-- <div class="img-ph"><span class="img-ph-label">Hero Photo<br>Yahan Lagaen</span></div> -->
+     <img src="young woman.webp" alt="GlowNest Model"> 
+    </div>
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✦</span>
+  </div>
+</section>
+ 
+<!-- ════ SERVICES ════ -->
+<section id="services">
+  <div class="section-header">
+    <h2>Our Services</h2>
+    <div class="section-divider"><span class="sdot">🌸</span></div>
+    <p class="section-sub">Premium treatments for healthy &amp; beautiful skin</p>
+  </div>
+  <div class="services-grid">
+ 
+    <div class="service-card" onclick="bookService('Facial Treatment')">
+      <div class="service-img" style="background:linear-gradient(135deg,#fce4e8,#f4b8c4)">
+        
+         
+          <img src="facial treatment.jpg" alt="Facial Treatment">
+        
+        <div class="img-ph"><span class="img-ph-label">Facial Photo</span></div>
+        <div class="service-img-overlay"></div>
+        <div class="service-badge"></div>
+      </div>
+      <div class="service-body">
+        <h3>Facial Treatment</h3>
+        <p>Deep cleansing &amp; hydration for a fresh, glowing skin.</p>
+        <div class="service-footer">
+          <span class="service-price">$49</span>
+          <button class="btn-book-small">Book Now</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="service-card" onclick="bookService('Acne Treatment')">
+      <div class="service-img" style="background:linear-gradient(135deg,#fde8d0,#f4c4a0)">
+     
+         
+          <img src="acne treatment.jpg" alt="Acne Treatment">
+        
+        <div class="img-ph"><span class="img-ph-label">Acne Photo</span></div>
+        <div class="service-img-overlay"></div>
+        <div class="service-badge">✨</div>
+      </div>
+      <div class="service-body">
+        <h3>Acne Treatment</h3>
+        <p>Effective solutions for acne &amp; blemish-free skin.</p>
+        <div class="service-footer">
+          <span class="service-price">$59</span>
+          <button class="btn-book-small">Book Now</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="service-card" onclick="bookService('Skin Glow Therapy')">
+      <div class="service-img" style="background:linear-gradient(135deg,#e8f4e8,#b8d8b8)">
+     
+         
+          <img src="glow tretment.jpg" alt="Skin Glow Therapy">
+      
+        <div class="img-ph"><span class="img-ph-label">Glow Photo</span></div>
+        <div class="service-img-overlay"></div>
+        <div class="service-badge">🌿</div>
+      </div>
+      <div class="service-body">
+        <h3>Skin Glow Therapy</h3>
+        <p>Brightening therapy to enhance your natural glow.</p>
+        <div class="service-footer">
+          <span class="service-price">$69</span>
+          <button class="btn-book-small">Book Now</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="service-card" onclick="bookService('Hair Care')">
+      <div class="service-img" style="background:linear-gradient(135deg,#e8e4f8,#c4b8e8)">
+    
+         
+          <img src="hair care.jpg"Hair Care">
+       
+        <div class="img-ph"><span class="img-ph-label">Hair Photo</span></div>
+        <div class="service-img-overlay"></div>
+        <div class="service-badge">💎</div>
+      </div>
+      <div class="service-body">
+        <h3>Hair Care</h3>
+        <p>Nourishing treatments for strong &amp; shiny hair.</p>
+        <div class="service-footer">
+          <span class="service-price">$39</span>
+          <button class="btn-book-small">Book Now</button>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- ════ WHY CHOOSE US ════ -->
+<section id="about">
+  <div class="section-header">
+    <h2>Why Choose Us</h2>
+    <div class="section-divider"><span class="sdot">🌸</span></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <h3>Experienced</h3>
+      <p>Our experts have years of experience in skincare and beauty treatments, delivering consistent, proven results.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <h3>Organic Products</h3>
+      <p>We use 100% natural &amp; organic skincare products that are gentle on your skin and kind to the environment.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">👥</div>
+      <h3>Trusted by Clients</h3>
+      <p>Thousands of happy clients trust and recommend us. Your satisfaction and skin health are our top priority.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ════ REVIEWS ════ -->
+<section id="reviews">
+  <div class="section-header">
+    <h2>What Our Clients Say</h2>
+    <div class="section-divider"><span class="sdot">🌸</span></div>
+    <p class="section-sub">Real stories from real clients who love GlowNest</p>
+  </div>
+  <div class="reviews-carousel">
+    <div class="reviews-track" id="reviewsTrack">
+ 
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">The facial treatment was absolutely amazing! Worth every penny. My skin has never looked this good. I highly recommend GlowNest to everyone!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar"><div class="av-init">MK</div></div>
+          <div class="reviewer-info"><div class="name">Maria K.</div><div class="role">Regular Client</div></div>
+        </div>
+      </div>
+ 
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">GlowNest transformed my skin completely. Their organic products are so gentle yet effective! I have been coming here for 6 months now.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar"><div class="av-init">AM</div></div>
+          <div class="reviewer-info"><div class="name">Aisha M.</div><div class="role">Loyal Client</div></div>
+        </div>
+      </div>
+ 
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">The acne treatment worked wonders! I struggled with acne for years and after just 3 sessions at GlowNest my skin cleared up beautifully.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar"><div class="av-init">SL</div></div>
+          <div class="reviewer-info"><div class="name">Sophie L.</div><div class="role">New Client</div></div>
+        </div>
+      </div>
+ 
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Exceptional service and expertise! The staff is so professional and caring. The Skin Glow Therapy left me absolutely radiant. Worth every dollar!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar"><div class="av-init">PS</div></div>
+          <div class="reviewer-info"><div class="name">Priya S.</div><div class="role">Premium Member</div></div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+  <div class="carousel-btns">
+    <button class="carousel-btn" onclick="slideReviews(-1)">&#8592;</button>
+    <button class="carousel-btn" onclick="slideReviews(1)">&#8594;</button>
+  </div>
+ 
+  <div class="review-add">
+    <h3>Share Your Experience</h3>
+    <p>Had a treatment with us? We'd love to hear from you!</p>
+    <div class="review-form">
+      <div class="star-select" id="starSelect">
+        <span onclick="setStar(1)">★</span><span onclick="setStar(2)">★</span>
+        <span onclick="setStar(3)">★</span><span onclick="setStar(4)">★</span><span onclick="setStar(5)">★</span>
+      </div>
+      <input type="text" id="reviewName" placeholder="Your Name" />
+      <input type="text" id="reviewRole" placeholder="Your Role (e.g. Regular Client)" />
+      <textarea id="reviewText" placeholder="Tell us about your experience..."></textarea>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitReview()">Submit Review ✨</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- ════ RESULTS ════ -->
+<section id="results">
+  <div class="section-header">
+    <h2>Our Results</h2>
+    <div class="section-divider"><span class="sdot">🌸</span></div>
+    <p class="section-sub">Real transformations from our treatments</p>
+  </div>
+  <div class="results-grid">
+ 
+    <div class="result-card" style="background:linear-gradient(135deg,#fce4e8,#e8a0b0)">
+      <div class="rbefore">Before</div><div class="rafter">After</div>
+      <img src="befor after 2.webp" alt="Result 1"> 
+      <div class="img-ph"><span class="img-ph-label">Result 1</span></div>
+    </div>
+ 
+    <div class="result-card" style="background:linear-gradient(135deg,#f9d4db,#e8a0b0)">
+       <img src="How-to-make-Skin-glow-naturally.jpg" alt="Result 2">
+      <div class="img-ph"><span class="img-ph-label">Result 2</span></div>
+    </div>
+ 
+    <div class="result-card" style="background:linear-gradient(135deg,#d4f0d4,#a0c8a0)">
+       <img src="result 3.jpg" alt="Result 3">
+      <div class="img-ph"><span class="img-ph-label">Result 3</span></div>
+    </div>
+ 
+    <div class="result-card" style="background:linear-gradient(135deg,#f9e4d4,#e8c0a0)">
+      <img src="skin care products.jpg" alt="Result 4">
+      <div class="img-ph"><span class="img-ph-label">Result 4</span></div>
+    </div>
+ 
+    <div class="result-card" style="background:linear-gradient(135deg,#e8d4f9,#c0a0e8)">
+      <div class="rbefore">Before</div><div class="rafter">After</div>
+       <img src="resunt 5.avif" alt="Result 5">
+      <div class="img-ph"><span class="img-ph-label">Result 5</span></div>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- ════ BOOKING ════ -->
+<section id="contact">
+  <div class="section-header">
+    <h2>Book Your Appointment</h2>
+    <div class="section-divider"><span class="sdot">🌸</span></div>
+  </div>
+  <div class="booking-wrap">
+    <div>
+      <p class="booking-sub">Fill in the form below and we'll confirm your appointment within 24 hours.</p>
+      <div class="form-row">
+        <input type="text" class="form-field" id="bName" placeholder="Your Name" />
+        <input type="email" class="form-field" id="bEmail" placeholder="Your Email" />
+        <input type="tel" class="form-field" id="bPhone" placeholder="Phone Number" />
+      </div>
+      <select class="form-field" id="bService" style="margin-bottom:11px">
+        <option value="">Select Service</option>
+        <option>Facial Treatment — $49</option>
+        <option>Acne Treatment — $59</option>
+        <option>Skin Glow Therapy — $69</option>
+        <option>Hair Care — $39</option>
+      </select>
+      <input type="date" class="form-field" id="bDate" style="margin-bottom:11px" />
+      <textarea class="form-field" id="bMsg" placeholder="Your message or special requests..."></textarea>
+      <button class="btn-book-full" onclick="submitBooking()">📅 Book Now</button>
+    </div>
+    <div class="booking-img-box">
+      
+        <img src="https://i.redd.it/kjqf09uot2l61.jpg" alt="Skincare Products">
+ 
+      <!-- <span class="img-ph-label" style="color:rgba(255,255,255,0.7);text-align:center;padding:14px"></span> -->
+    </div>
+  </div>
+</section>
+ 
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+        <span style="font-size:20px">🌸</span>
+        <div>
+          <div class="footer-logo-name">GlowNest</div>
+          <div class="footer-logo-sub">Beauty & Skincare</div>
+        </div>
+      </div>
+      <p>We help you reveal your natural beauty with advanced skincare treatments and organic products.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" onclick="showSocial('Facebook',event)">f</a>
+        <a href="#" class="social-link" onclick="showSocial('Instagram',event)">in</a>
+        <a href="#" class="social-link" onclick="showSocial('Pinterest',event)">P</a>
+        <a href="#" class="social-link" onclick="showSocial('TikTok',event)">tt</a>
+      </div>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services" onclick="bookService('Facial Treatment')">Facial Treatment</a></li>
+        <li><a href="#services" onclick="bookService('Acne Treatment')">Acne Treatment</a></li>
+        <li><a href="#services" onclick="bookService('Skin Glow Therapy')">Skin Glow Therapy</a></li>
+        <li><a href="#services" onclick="bookService('Hair Care')">Hair Care</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <span class="contact-text">+1 234 557 8900</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <span class="contact-text">hello@glownest.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <span class="contact-text">123 Beauty Street,<br>New York, NY 10001, USA</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🕐</span>
+        <span class="contact-text">Mon–Sat: 9:00 AM – 7:00 PM<br>Sun: 10:00 AM – 5:00 PM</span>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="footer-bottom">
+    <p>© 2026 GlowNest Beauty. All Rights Reserved.</p>
+    <div class="footer-links">
+      <a href="#" onclick="openPolicy('Privacy Policy',event)">Privacy Policy</a>
+      <a href="#" onclick="openPolicy('Terms of Service',event)">Terms of Service</a>
+      <a href="#" onclick="openPolicy('Cookie Policy',event)">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+ 
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+ 
+<!-- Main Modal -->
+<div class="modal-overlay" id="modal" onclick="closeModalOut(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon" id="modalIcon">✅</div>
+    <h2 id="modalTitle">Success!</h2>
+    <p id="modalDesc">Your request has been submitted.</p>
+    <button class="modal-btn" onclick="closeModal()">Great, Thanks!</button>
+  </div>
+</div>
+ 
+<!-- Consultation Modal -->
+<div class="modal-overlay" id="consultModal" onclick="closeConsultOut(event)">
+  <div class="modal" style="max-width:450px">
+    <button class="modal-close" onclick="document.getElementById('consultModal').classList.remove('active')">✕</button>
+    <div class="modal-icon">🩺</div>
+    <h2>Free Consultation</h2>
+    <p>Tell us about your skin concern and we'll connect you with an expert.</p>
+    <div class="consult-form">
+      <input type="text" id="cName" placeholder="Your Full Name" />
+      <input type="tel" id="cPhone" placeholder="Phone Number" />
+      <input type="email" id="cEmail" placeholder="Email Address" />
+      <select id="cConcern">
+        <option value="">Main Skin Concern</option>
+        <option>Acne / Breakouts</option>
+        <option>Dull / Uneven Skin</option>
+        <option>Dryness / Dehydration</option>
+        <option>Pigmentation / Dark Spots</option>
+        <option>Anti-Aging / Wrinkles</option>
+        <option>Hair Loss / Damage</option>
+        <option>Other</option>
+      </select>
+      <button class="btn-book-full" onclick="submitConsult()">Request Free Consultation</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="toast" id="toast">
+  <span id="toastIcon">✅</span><span id="toastMsg">Done!</span>
+</div>
+ 
+<script>
+function setActive(el) {
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+ 
+function toggleMenu() {
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMob() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+ 
+const secs = ['home','services','about','reviews','results','contact'];
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+  secs.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top <= 80 && r.bottom > 80) {
+      document.querySelectorAll('.nav-links a').forEach(a =>
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
+  });
+});
+ 
+let slide = 0;
+function slideReviews(d) {
+  const track = document.getElementById('reviewsTrack');
+  const cards = track.querySelectorAll('.review-card');
+  const vis = window.innerWidth <= 768 ? 1 : 2;
+  slide = Math.max(0, Math.min(slide + d, cards.length - vis));
+  track.style.transform = `translateX(-${slide * (cards[0].offsetWidth + 22)}px)`;
+}
+ 
+let selStar = 0;
+function setStar(n) {
+  selStar = n;
+  document.querySelectorAll('#starSelect span').forEach((s,i) => s.classList.toggle('active', i < n));
+}
+ 
+function submitReview() {
+  const name = document.getElementById('reviewName').value.trim();
+  const role = document.getElementById('reviewRole').value.trim();
+  const text = document.getElementById('reviewText').value.trim();
+  if (!name || !text || !selStar) { showToast('⚠️','Please fill in your name, review, and select a rating.'); return; }
+  const stars = '★'.repeat(selStar) + '☆'.repeat(5-selStar);
+  const init = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const card = document.createElement('div');
+  card.className = 'review-card';
+  card.innerHTML = `<div class="review-stars">${stars}</div>
+    <p class="review-text">${text}</p>
+    <div class="reviewer">
+      <div class="reviewer-avatar"><div class="av-init">${init}</div></div>
+      <div class="reviewer-info"><div class="name">${name}</div><div class="role">${role||'Client'}</div></div>
+    </div>`;
+  document.getElementById('reviewsTrack').appendChild(card);
+  ['reviewName','reviewRole','reviewText'].forEach(id => document.getElementById(id).value='');
+  setStar(0);
+  showModal('🌸','Thank You!',`Thank you, ${name}! Your review has been added successfully.`);
+}
+ 
+function bookService(s) {
+  const sel = document.getElementById('bService');
+  for (let i=0;i<sel.options.length;i++) { if(sel.options[i].text.startsWith(s)){sel.selectedIndex=i;break;} }
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  showToast('📋',`${s} selected! Fill in your details below.`);
+}
+ 
+function scrollToBooking(e) {
+  e.preventDefault(); closeMob();
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+}
+ 
+function submitBooking() {
+  const n=document.getElementById('bName').value.trim();
+  const e=document.getElementById('bEmail').value.trim();
+  const p=document.getElementById('bPhone').value.trim();
+  const s=document.getElementById('bService').value;
+  if(!n||!e||!p||!s){showToast('⚠️','Please fill in all required fields.');return;}
+  if(!e.includes('@')){showToast('⚠️','Please enter a valid email address.');return;}
+  showModal('📅','Appointment Booked!',`Thank you, ${n}! Your ${s.split(' —')[0]} appointment is confirmed. We will contact you at ${e} shortly.`);
+  ['bName','bEmail','bPhone','bMsg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('bService').selectedIndex=0;
+  document.getElementById('bDate').value='';
+}
+ 
+function openConsult(){document.getElementById('consultModal').classList.add('active');}
+function closeConsultOut(e){if(e.target===document.getElementById('consultModal'))document.getElementById('consultModal').classList.remove('active');}
+function submitConsult() {
+  const n=document.getElementById('cName').value.trim();
+  const p=document.getElementById('cPhone').value.trim();
+  const c=document.getElementById('cConcern').value;
+  if(!n||!p||!c){showToast('⚠️','Please fill in all fields.');return;}
+  document.getElementById('consultModal').classList.remove('active');
+  showModal('🩺','Consultation Requested!',`Thank you, ${n}! Our skin expert will call you at ${p} within 24 hours.`);
+  ['cName','cPhone','cEmail'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cConcern').selectedIndex=0;
+}
+ 
+function showSocial(p,e){e.preventDefault();showToast('🔗',`Find us on ${p} — @GlowNestBeauty`);}
+function openPolicy(name,e){e.preventDefault();showModal('📄',name,`Our ${name} is available on request. Email us at hello@glownest.com. We are committed to protecting your privacy.`);}
+ 
+function showModal(icon,title,desc){
+  document.getElementById('modalIcon').textContent=icon;
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalDesc').textContent=desc;
+  document.getElementById('modal').classList.add('active');
+}
+function closeModalOut(e){if(e.target===document.getElementById('modal'))closeModal();}
+function closeModal(){document.getElementById('modal').classList.remove('active');}
+ 
+function showToast(icon,msg){
+  document.getElementById('toastIcon').textContent=icon;
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+ 
+const di=document.getElementById('bDate');
+if(di) di.min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
